@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DARTSWPF"
         mc:Ignorable="d"
-        Title="Darts Játékosok Kezelése" Height="450" Width="820">
+        Title="Darts Játékosok Kezelése" Height="520" Width="920">
     <Grid>
         <ListBox x:Name="PlayersListBox" SelectionChanged="PlayersListBox_SelectionChanged" HorizontalAlignment="Left" Width="340" Margin="10,10,0,10">
             <ListBox.ItemTemplate>
@@ -17,12 +17,22 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-
-        <Image x:Name="PlayerImage" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Left" Margin="375,110,0,0" VerticalAlignment="Top"/>
-
-        <Button x:Name="FeltoltesDarts" Click="FeltoltesDarts_Click" Content="Darts játékosok betöltése" HorizontalAlignment="Left" Margin="600,90,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
-        <Button x:Name="UjDarts" Click="UjDarts_Click" Content="Új játékos hozzáadása" HorizontalAlignment="Left" Margin="600,150,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
-        <Button x:Name="ModositotDarts" Click="ModositotDarts_Click" Content="Kiválasztott játékos módosítása" HorizontalAlignment="Left" Margin="600,210,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
-        <Button x:Name="TorlesDarts" Click="TorlesDarts_Click" Content="Darts játékos törlése" HorizontalAlignment="Left" Margin="600,270,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
+        <Image x:Name="PlayerImage" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Left" Margin="370,130,0,0" VerticalAlignment="Top"/>
+        <StackPanel HorizontalAlignment="Left" Margin="590,15,0,0" VerticalAlignment="Top" Width="290">
+            <TextBlock Text="Játékos neve:" FontWeight="SemiBold"/>
+            <TextBox x:Name="NameTextBox" Height="24" Margin="0,2,0,6"/>
+            <TextBlock Text="Születési dátum:" FontWeight="SemiBold"/>
+            <TextBox x:Name="BirthDateTextBox" Height="24" Margin="0,2,0,6"/>
+            <TextBlock Text="Világbajnoki címek száma:" FontWeight="SemiBold"/>
+            <TextBox x:Name="WorldChWonTextBox" Height="24" Margin="0,2,0,6"/>
+            <TextBlock Text="Profil URL:" FontWeight="SemiBold"/>
+            <TextBox x:Name="ProfileUrlTextBox" Height="24" Margin="0,2,0,6"/>
+            <TextBlock Text="Kép URL:" FontWeight="SemiBold"/>
+            <TextBox x:Name="ImageUrlTextBox" Height="24" Margin="0,2,0,12"/>
+            <Button x:Name="FeltoltesDarts" Click="FeltoltesDarts_Click" Content="Darts játékosok betöltése" Height="28" Margin="0,0,0,6"/>
+            <Button x:Name="UjDarts" Click="UjDarts_Click" Content="Új játékos hozzáadása" Height="28" Margin="0,0,0,6"/>
+            <Button x:Name="ModositotDarts" Click="ModositotDarts_Click" Content="Kiválasztott játékos módosítása" Height="28" Margin="0,0,0,6"/>
+            <Button x:Name="TorlesDarts" Click="TorlesDarts_Click" Content="Darts játékos törlése" Height="28" Margin="0,0,0,6"/>
+`        </StackPanel>
     </Grid>
 </Window>
