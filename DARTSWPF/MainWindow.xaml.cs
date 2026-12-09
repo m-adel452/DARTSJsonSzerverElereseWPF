@@ -93,11 +93,11 @@ namespace DARTSWPF
             // Új játékos összeállítása
             var newPlayer = new DartsPlayer
             {
-                Name = "Luke Littler",
-                BirthDate = "2007-01-21",
-                WorldChWon = 1,
-                ProfileUrl = "https://hu.wikipedia.org/wiki/Luke_Littler",
-                ImageUrl = "https://www.sulla.hu/Luke_Littler.jpg"
+                Name = NameTextBox.Text.Trim(),
+                BirthDate = BirthDateTextBox.Text.Trim(),
+                WorldChWon = worldChWon,
+                ProfileUrl = ProfileUrlTextBox.Text.Trim(),
+                ImageUrl = ImageUrlTextBox.Text.Trim()
             };
             try
             {
