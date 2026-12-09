@@ -1,4 +1,6 @@
-﻿using System.Diagnostics; 
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics; 
 using System.Net.Http;
 using System.Text;
 using System.Windows;
@@ -28,19 +30,26 @@ namespace DARTSWPF
 
         private void PlayersListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (PlayersListBox.SelectedItem is DartsPlayer selectedPlayer && !string.IsNullOrEmpty(selectedPlayer.ImageUrl))
+            if (PlayersListBox.SelectedItem is DartsPlayer selectedPlayer)
             {
+                NameTextBox.Text = selectedPlayer.Name;
+                BirthDateTextBox.Text = selectedPlayer.BirthDate;
+                WorldChWonTextBox.Text = selectedPlayer.WorldChWon.ToString();
+                ProfileUrlTextBox.Text = selectedPlayer.ProfileUrl;
+                ImageUrlTextBox.Text = selectedPlayer.ImageUrl;
+
                 try
                 {
                     PlayerImage.Source = new BitmapImage(new Uri(selectedPlayer.ImageUrl));
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"hiba a kép betöltésekor: {ex.Message}", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
-                    PlayerImage.Source = null; 
+                    MessageBox.Show($"Hiba a kép betöltésekor: {ex.Message}", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                    PlayerImage.Source = null;
                 }
             }
         }
+
         // DARTS ADATOK BETÖLTÉSE ASZINKRON MÓDBAN
         private async Task LoadDartsDataAsync()
         {
