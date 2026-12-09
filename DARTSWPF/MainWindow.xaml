@@ -33,6 +33,6 @@
             <Button x:Name="UjDarts" Click="UjDarts_Click" Content="Új játékos hozzáadása" Height="28" Margin="0,0,0,6"/>
             <Button x:Name="ModositotDarts" Click="ModositotDarts_Click" Content="Kiválasztott játékos módosítása" Height="28" Margin="0,0,0,6"/>
             <Button x:Name="TorlesDarts" Click="TorlesDarts_Click" Content="Darts játékos törlése" Height="28" Margin="0,0,0,6"/>
-`        </StackPanel>
+        </StackPanel>
     </Grid>
 </Window>
