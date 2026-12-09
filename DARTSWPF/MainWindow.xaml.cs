@@ -195,7 +195,12 @@ namespace DARTSWPF
                 if (response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Dartsos sikeresen törölve!", "Siker", MessageBoxButton.OK, MessageBoxImage.Information);
-                    PlayerImage.Source = null; 
+                    PlayerImage.Source = null;
+                    NameTextBox.Clear();
+                    BirthDateTextBox.Clear();
+                    WorldChWonTextBox.Clear();
+                    ProfileUrlTextBox.Clear();
+                    ImageUrlTextBox.Clear();
                     await LoadDartsDataAsync();
                 }
                 else
