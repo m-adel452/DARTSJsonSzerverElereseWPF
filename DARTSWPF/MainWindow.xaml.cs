@@ -37,14 +37,20 @@ namespace DARTSWPF
                 WorldChWonTextBox.Text = selectedPlayer.WorldChWon.ToString();
                 ProfileUrlTextBox.Text = selectedPlayer.ProfileUrl;
                 ImageUrlTextBox.Text = selectedPlayer.ImageUrl;
-
-                try
+                if(!string.IsNullOrEmpty(selectedPlayer.ImageUrl))
                 {
-                    PlayerImage.Source = new BitmapImage(new Uri(selectedPlayer.ImageUrl));
+                    try
+                    {
+                        PlayerImage.Source = new BitmapImage(new Uri(selectedPlayer.ImageUrl));
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Hiba a kép betöltésekor: {ex.Message}", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                        PlayerImage.Source = null;
+                    }
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show($"Hiba a kép betöltésekor: {ex.Message}", "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
                     PlayerImage.Source = null;
                 }
             }
@@ -73,6 +79,16 @@ namespace DARTSWPF
         //ÚJ JÁTEKOS HOZZÁADÁSA ASZINKRON MÓDON:
         private async Task AddNewPlayerAsync()
         {
+            if(string.IsNullOrWhiteSpace(NameTextBox.Text))
+            {
+                MessageBox.Show("Kérlek add meg a játékos nevét!", "Hiányzó adat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (!int.TryParse(WorldChWonTextBox.Text, out int worldChWon))
+            {
+                MessageBox.Show("A világbajnoki címek számához egész számot írj!", "Hibás formátum", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             const string url = "https://darts.sulla.hu/darts";
             // Új játékos összeállítása
             var newPlayer = new DartsPlayer
@@ -91,6 +107,11 @@ namespace DARTSWPF
                 if (response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Új dartsos sikeresen hozzáadva!", "Siker", MessageBoxButton.OK, MessageBoxImage.Information);
+                    NameTextBox.Clear();
+                    BirthDateTextBox.Clear();
+                    WorldChWonTextBox.Clear();
+                    ProfileUrlTextBox.Clear();
+                    ImageUrlTextBox.Clear();
                     // Frissítjük a listát, hogy megjelenjen az új elem is
                     await LoadDartsDataAsync();
                 }
