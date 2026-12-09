@@ -1,0 +1,28 @@
+﻿<Window x:Class="DARTSWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DARTSWPF"
+        mc:Ignorable="d"
+        Title="Darts Játékosok Kezelése" Height="450" Width="820">
+    <Grid>
+        <ListBox x:Name="PlayersListBox" SelectionChanged="PlayersListBox_SelectionChanged" HorizontalAlignment="Left" Width="340" Margin="10,10,0,10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <Image Source="{Binding ImageUrl}" Width="40" Height="40" Stretch="UniformToFill" Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Image x:Name="PlayerImage" Width="200" Height="200" Stretch="Uniform" HorizontalAlignment="Left" Margin="375,110,0,0" VerticalAlignment="Top"/>
+
+        <Button x:Name="FeltoltesDarts" Click="FeltoltesDarts_Click" Content="Darts játékosok betöltése" HorizontalAlignment="Left" Margin="600,90,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
+        <Button x:Name="UjDarts" Click="UjDarts_Click" Content="Új játékos hozzáadása" HorizontalAlignment="Left" Margin="600,150,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
+        <Button x:Name="ModositotDarts" Click="ModositotDarts_Click" Content="Kiválasztott játékos módosítása" HorizontalAlignment="Left" Margin="600,210,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
+        <Button x:Name="TorlesDarts" Click="TorlesDarts_Click" Content="Darts játékos törlése" HorizontalAlignment="Left" Margin="600,270,0,0" VerticalAlignment="Top" Width="190" Height="30"/>
+    </Grid>
+</Window>
