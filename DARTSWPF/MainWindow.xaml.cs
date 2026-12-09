@@ -162,7 +162,21 @@ namespace DARTSWPF
         {
             if(PlayersListBox.SelectedItem is DartsPlayer selectedPalyer)
             {
-                selectedPalyer.WorldChWon += 1;
+                if(string.IsNullOrWhiteSpace(NameTextBox.Text))
+                {
+                    MessageBox.Show("A név mező nem lehet üres!", "Hiányzó adat", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                if(!int.TryParse(WorldChWonTextBox.Text, out int worldChWon))
+                {
+                    MessageBox.Show("A világbajnoki címek számához egész számot írj!", "Hibás formátum", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                selectedPalyer.Name = NameTextBox.Text.Trim();
+                selectedPalyer.BirthDate = BirthDateTextBox.Text.Trim();
+                selectedPalyer.WorldChWon = worldChWon;
+                selectedPalyer.ProfileUrl = ProfileUrlTextBox.Text.Trim();
+                selectedPalyer.ImageUrl = ImageUrlTextBox.Text.Trim();
                 _ = UpdatePlayerAsync(selectedPalyer);
             }
             else
